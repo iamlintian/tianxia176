@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客服中心 · 天下复古</title>
+<style>
+:root{
+  --bg:#0a0a0a;
+  --panel:#0f0f0f;
+  --panel-2:#1a1510;
+  --gold:#FFD700;
+  --amber:#d97706;
+  --amber-lt:#f5c451;
+  --red:#8B0000;
+  --orange:#FF4500;
+  --txt:#d4d4d4;
+  --dim:#9ca3af;
+  --line:rgba(146,64,14,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.9;
+}
+a{text-decoration:none;color:inherit}
+
+/* ================= 顶部导航（与首页一致） ================= */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:64px;
+  background:linear-gradient(90deg,#0f0f0f,#1a1510,#0f0f0f);
+  border-bottom:1px solid rgba(120,53,15,.5);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+}
+.header-in{
+  height:100%;max-width:1200px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;flex:0 0 40px;
+  background:linear-gradient(135deg,#92400e,#d97706);
+  display:grid;place-items:center;color:#fde68a;
+  box-shadow:inset 0 0 12px rgba(255,220,120,.25);
+}
+.brand-txt h1{font-size:19px;font-weight:700;color:#f59e0b;letter-spacing:2px;line-height:1.25}
+.brand-txt p{font-size:11px;color:var(--dim);letter-spacing:1.5px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:8px;
+  font-size:15px;color:#d1d5db;font-weight:500;letter-spacing:1px;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.nav a svg{width:15px;height:15px;opacity:.9}
+.nav a:hover{color:#f59e0b;background:rgba(120,53,15,.22)}
+.nav a.on{color:#fbbf24;background:#78350f;box-shadow:0 6px 18px rgba(120,53,15,.35)}
+
+/* ================= 页面骨架 ================= */
+.page{
+  min-height:100vh;padding:104px 20px 70px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -6%,rgba(217,119,6,.14),transparent 62%),
+    var(--bg);
+}
+.shell{max-width:900px;margin:0 auto}
+
+.crumb{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:#7c7268;letter-spacing:1px;margin-bottom:18px;
+}
+.crumb a{color:#b7926a;transition:color .2s}
+.crumb a:hover{color:var(--gold)}
+.crumb i{font-style:normal;color:#4a423a}
+
+/* 标题区 */
+.hero-head{text-align:center;padding:6px 0 34px}
+.hero-head h1{
+  font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:4px;line-height:1.35;
+  background:linear-gradient(135deg,#FFD700,#FFA500 60%,#d97706);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 8px 30px rgba(217,119,6,.2);
+}
+.hero-head p{
+  margin-top:12px;font-size:14.5px;color:#9c9184;letter-spacing:2px;
+}
+
+/* ================= 联系卡片 ================= */
+.cards{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+.c-card{
+  position:relative;
+  display:flex;align-items:flex-start;gap:16px;
+  padding:22px 22px 20px;border-radius:14px;
+  background:linear-gradient(160deg,#161311,#0e0d0c);
+  border:1px solid rgba(146,64,14,.32);
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+  transition:transform .26s,border-color .26s,box-shadow .26s;
+}
+.c-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,215,0,.34);
+  box-shadow:0 20px 44px rgba(0,0,0,.45);
+}
+.c-card.wide{grid-column:1 / -1}
+
+.c-ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:13px;
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.c-ico svg{width:26px;height:26px}
+.ico-qq{background:linear-gradient(135deg,#12B7F5,#0A82C4)}
+.ico-wx{background:linear-gradient(135deg,#07C160,#04923F)}
+.ico-gp{background:linear-gradient(135deg,#4FA8F7,#1F6FD0)}
+
+.c-body{flex:1;min-width:0}
+.c-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;color:#9a8d7c;letter-spacing:2px;margin-bottom:6px;
+}
+.c-label span{
+  padding:1px 8px;border-radius:999px;font-size:10.5px;letter-spacing:1px;
+  color:#e0a954;background:rgba(120,53,15,.3);border:1px solid rgba(146,64,14,.4);
+}
+.c-val{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:23px;font-weight:700;color:var(--gold);letter-spacing:1px;
+  line-height:1.4;word-break:break-all;
+  text-shadow:0 2px 16px rgba(255,215,0,.18);
+}
+.copy{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;flex:0 0 30px;border-radius:8px;cursor:pointer;
+  background:rgba(139,0,0,.22);border:1px solid rgba(146,64,14,.45);
+  color:#f5c451;transition:.2s;
+}
+.copy:hover{background:rgba(139,0,0,.42);border-color:rgba(255,215,0,.5);color:#fde68a}
+.copy svg{width:15px;height:15px}
+.copy.done{background:rgba(7,193,96,.2);border-color:rgba(7,193,96,.5);color:#4ade80}
+.c-desc{margin-top:6px;font-size:12.5px;color:#7d7568;letter-spacing:.5px}
+
+/* ================= 群二维码 ================= */
+.qr-card{
+  margin-top:16px;padding:26px 30px;border-radius:14px;
+  display:flex;align-items:center;gap:30px;
+  background:
+    radial-gradient(ellipse 60% 90% at 8% 10%,rgba(217,119,6,.14),transparent 60%),
+    linear-gradient(160deg,#161311,#0e0d0c);
+  border:1px solid rgba(146,64,14,.35);
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.qr-box{
+  width:196px;height:196px;flex:0 0 196px;border-radius:12px;overflow:hidden;
+  background:#fff;padding:6px;
+  box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 1px rgba(255,215,0,.25);
+}
+.qr-box img{width:100%;height:100%;display:block;border-radius:8px}
+.qr-info{flex:1;min-width:0}
+.qr-info h2{
+  font-size:18px;font-weight:700;color:#f5d98c;letter-spacing:1.5px;margin-bottom:6px;
+}
+.qr-info .gno{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:15px;color:#a99e8f;letter-spacing:1px;margin-bottom:14px;
+}
+.qr-info .gno b{color:var(--gold);font-size:19px;letter-spacing:2px}
+.qr-tips{list-style:none;padding:0;margin:0}
+.qr-tips li{
+  position:relative;padding-left:18px;margin-bottom:7px;
+  font-size:13.5px;color:#8e8578;line-height:1.85;
+}
+.qr-tips li::before{
+  content:"";position:absolute;left:2px;top:.8em;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 7px rgba(255,215,0,.5);
+}
+
+/* 底部说明 */
+.foot-note{
+  margin-top:26px;padding:18px 22px;border-radius:11px;
+  background:rgba(139,0,0,.12);
+  border:1px solid rgba(255,69,0,.22);border-left:3px solid var(--orange);
+}
+.foot-note b{display:block;color:#ff9a6c;font-size:14px;letter-spacing:1px;margin-bottom:6px}
+.foot-note p{font-size:13.5px;color:#a89e93;line-height:1.95}
+
+/* 底部操作 */
+.doc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:26px;padding-top:22px;border-top:1px solid rgba(146,64,14,.22);
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:9px;
+  font-size:14px;color:#f0d79a;letter-spacing:1px;
+  border:1px solid rgba(146,64,14,.55);background:rgba(120,53,15,.18);
+  transition:.22s;
+}
+.back:hover{background:rgba(120,53,15,.35);color:#fde68a;transform:translateX(-2px)}
+.back svg{width:15px;height:15px}
+.doc-foot .hint{font-size:12.5px;color:#6d6355;letter-spacing:1px}
+
+/* 页脚 */
+.site-foot{
+  margin-top:70px;padding:30px 20px 36px;text-align:center;
+  border-top:1px solid rgba(146,64,14,.2);
+  background:#070605;
+}
+.site-foot p{font-size:12.5px;color:#6b6155;line-height:2;letter-spacing:.6px}
+.site-foot .note{margin-top:10px;font-size:11.5px;color:#4d453c}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:46px;transform:translate(-50%,16px);
+  padding:11px 22px;border-radius:10px;z-index:99;
+  background:rgba(20,14,8,.96);border:1px solid rgba(146,64,14,.55);
+  color:#fbbf24;font-size:13.5px;letter-spacing:1px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:900px){
+  .nav a{padding:8px 13px;font-size:14px;letter-spacing:0}
+  .nav a svg{display:none}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .header-in{padding:0 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
+  .brand-txt h1{font-size:16px;letter-spacing:1px}
+  .brand-txt p{font-size:10px}
+  .nav{gap:2px}
+  .nav a{padding:7px 10px;font-size:13.5px}
+  .page{padding:88px 14px 46px}
+  .hero-head{padding-bottom:26px}
+  .hero-head h1{letter-spacing:2px}
+  .hero-head p{font-size:13px;letter-spacing:1px}
+  .c-card{padding:18px 16px;gap:13px}
+  .c-ico{width:46px;height:46px;flex:0 0 46px;border-radius:11px}
+  .c-ico svg{width:23px;height:23px}
+  .c-val{font-size:20px}
+  .qr-card{flex-direction:column;gap:20px;padding:22px 18px;text-align:center}
+  .qr-box{width:180px;height:180px;flex:0 0 180px}
+  .qr-info .gno{justify-content:center}
+  .qr-tips li{text-align:left}
+  .doc-foot{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 512 512" fill="currentColor"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3z"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>天下复古</h1>
+        <p>176~180 轻复古</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        首页
+      </a>
+      <a href="guide.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>
+        攻略
+      </a>
+      <a href="updates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        更新
+      </a>
+      <a href="service.html" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 3.5h-2"/></svg>
+        客服
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="shell">
+
+    <div class="crumb">
+      <a href="index.html">首页</a><i>/</i><span>客服</span>
+    </div>
+
+    <div class="hero-head">
+      <h1>客 服 中 心</h1>
+      <p>有任何问题，随时联系我们</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="c-card">
+        <div class="c-ico ico-qq">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.7 2 6 4.6 6 7.8c0 1.2.3 2.3.9 3.3-1 1.6-1.6 3.4-1.6 4.6 0 .9.4 1.4 1 1.4.5 0 .9-.4 1.3-1.1.4.9 1 1.7 1.7 2.3-.6.3-1 .8-1 1.3 0 .9 1.1 1.6 2.5 1.6.6 0 1.2-.1 1.7-.4.3.1.7.1 1 .1.4 0 .8 0 1.1-.1.5.3 1.1.4 1.7.4 1.4 0 2.5-.7 2.5-1.6 0-.5-.4-1-1-1.3.7-.6 1.3-1.4 1.7-2.3.4.7.8 1.1 1.3 1.1.6 0 1-.5 1-1.4 0-1.2-.6-3-1.6-4.6.6-1 .9-2.1.9-3.3C18 4.6 15.3 2 12 2Zm-2.3 6.2c.6 0 1 .6 1 1.4s-.4 1.4-1 1.4-1-.6-1-1.4.4-1.4 1-1.4Zm4.6 0c.6 0 1 .6 1 1.4s-.4 1.4-1 1.4-1-.6-1-1.4.4-1.4 1-1.4Z"/></svg>
+        </div>
+        <div class="c-body">
+          <div class="c-label">QQ 客服 <span>推荐</span></div>
+          <div class="c-val">
+            <span id="qqVal">3836984739</span>
+            <button class="copy" data-copy="3836984739" title="复制 QQ 号">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="c-desc">复制后在 QQ 搜索添加，问题反馈最快</div>
+        </div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-ico ico-wx">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.2 3C5.2 3 2 5.7 2 9c0 1.9 1.1 3.6 2.8 4.7l-.7 2.1 2.4-1.2c.7.2 1.4.3 2.2.3h.5c-.2-.5-.3-1-.3-1.6 0-2.9 2.9-5.2 6.4-5.2h.3C15 5.6 12.4 3 9.2 3ZM6.9 7.9c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9Zm4.7 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9Z"/><path d="M22 13.3c0-2.5-2.5-4.5-5.6-4.5s-5.6 2-5.6 4.5 2.5 4.5 5.6 4.5c.7 0 1.3-.1 1.9-.3l2 1-.6-1.7c1.4-.9 2.3-2.2 2.3-3.5Zm-7.4-.9c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7Zm3.7 0c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7Z"/></svg>
+        </div>
+        <div class="c-body">
+          <div class="c-label">微信客服</div>
+          <div class="c-val">
+            <span id="wxVal">eitan27</span>
+            <button class="copy" data-copy="eitan27" title="复制微信号">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="c-desc">微信搜索该号码即可添加好友</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-box">
+        <img src="assets/qq-group.png" alt="天下复古176~180①群 加群二维码">
+      </div>
+      <div class="qr-info">
+        <h2>天下复古176~180①群</h2>
+        <div class="gno">
+          群号 <b>982891215</b>
+          <button class="copy" data-copy="982891215" title="复制群号">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </button>
+        </div>
+        <ul class="qr-tips">
+          <li>手机 QQ 扫码直接申请加群</li>
+          <li>群内发放礼包码、发布开区通知</li>
+          <li>加群后请勿私聊管理索要物品</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <b>提示</b>
+      <p>客服仅处理账号、登录、充值相关的问题，游戏内的玩法问题请先看「攻略」或在群内讨论。我们不会以任何理由向玩家索要账号密码或验证码。</p>
+    </div>
+
+    <div class="doc-foot">
+      <a href="index.html" class="back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+        返回首页
+      </a>
+      <span class="hint">工作时间以群内公告为准</span>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>抵制不良游戏　拒绝盗版游戏　注意自我保护　谨防受骗上当</p>
+  <p>适度游戏益脑　沉迷游戏伤身　合理安排时间　享受健康生活</p>
+  <p class="note">演示页面</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1800);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.copy;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+      btn.classList.add('done');
+      setTimeout(function(){ btn.classList.remove('done'); }, 1200);
+      toast('已复制：' + text);
+    });
+  });
+})();
+</script>
+</body>
+</html>

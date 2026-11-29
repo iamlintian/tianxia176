@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html data-page-node-id="lxptiVRNG9cLDcXjOdGyiQ" lang="zh-CN"><head data-page-node-id="Ik7t95x5PXFKM3m2PjfVzJ">
+<meta data-page-node-id="7nIEdFtOlZpI3esZMtAFW2" charset="UTF-8">
+<meta data-page-node-id="SI1OzlqT1GIXqDQhRtGRUI" name="viewport" content="width=device-width,initial-scale=1">
+<title data-page-node-id="XEVMcFR4AW4QvBh0WBkRQV" data-pnid-children="IOE246VpvCBClBZgD1Uyau">历史更新 · 天下复古</title>
+<style data-page-node-id="vZNSCC5KlShk2ArVmgtDGW" data-pnid-children="567lbb1e2R9Atg3DY57pur">
+:root{
+  --bg:#0a0a0a;
+  --panel:#0f0f0f;
+  --panel-2:#1a1510;
+  --gold:#FFD700;
+  --amber:#d97706;
+  --amber-lt:#f5c451;
+  --red:#8B0000;
+  --orange:#FF4500;
+  --txt:#d4d4d4;
+  --dim:#9ca3af;
+  --line:rgba(146,64,14,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.9;
+}
+a{text-decoration:none;color:inherit}
+
+/* ================= 顶部导航（与首页一致） ================= */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:64px;
+  background:linear-gradient(90deg,#0f0f0f,#1a1510,#0f0f0f);
+  border-bottom:1px solid rgba(120,53,15,.5);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+}
+.header-in{
+  height:100%;max-width:1200px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;flex:0 0 40px;
+  background:linear-gradient(135deg,#92400e,#d97706);
+  display:grid;place-items:center;color:#fde68a;
+  box-shadow:inset 0 0 12px rgba(255,220,120,.25);
+}
+.brand-txt h1{font-size:19px;font-weight:700;color:#f59e0b;letter-spacing:2px;line-height:1.25}
+.brand-txt p{font-size:11px;color:var(--dim);letter-spacing:1.5px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:8px;
+  font-size:15px;color:#d1d5db;font-weight:500;letter-spacing:1px;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.nav a svg{width:15px;height:15px;opacity:.9}
+.nav a:hover{color:#f59e0b;background:rgba(120,53,15,.22)}
+.nav a.on{color:#fbbf24;background:#78350f;box-shadow:0 6px 18px rgba(120,53,15,.35)}
+
+/* ================= 页面骨架 ================= */
+.page{
+  min-height:100vh;padding:104px 20px 70px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -6%,rgba(217,119,6,.14),transparent 62%),
+    var(--bg);
+}
+.shell{max-width:900px;margin:0 auto}
+
+.crumb{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:#7c7268;letter-spacing:1px;margin-bottom:18px;
+}
+.crumb a{color:#b7926a;transition:color .2s}
+.crumb a:hover{color:var(--gold)}
+.crumb i{font-style:normal;color:#4a423a}
+
+/* 文档卡片 */
+.doc{
+  background:linear-gradient(180deg,#121110,#0d0c0b);
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 22px 60px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.doc-head{
+  padding:40px 46px 30px;
+  border-bottom:1px solid rgba(146,64,14,.28);
+  background:
+    radial-gradient(ellipse 80% 100% at 12% 0%,rgba(217,119,6,.16),transparent 66%),
+    linear-gradient(180deg,rgba(255,215,0,.045),transparent);
+  position:relative;
+}
+.doc-head::after{
+  content:"";position:absolute;left:46px;right:46px;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,var(--amber),transparent 62%);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 13px;border-radius:999px;margin-bottom:16px;
+  background:rgba(120,53,15,.32);border:1px solid rgba(146,64,14,.55);
+  color:#f0b429;font-size:12px;letter-spacing:2px;
+}
+.doc-head h1{
+  font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.4;
+  color:#fbbf24;letter-spacing:2px;
+  text-shadow:0 2px 20px rgba(217,119,6,.25);
+}
+.doc-meta{
+  display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;
+  font-size:12.5px;color:#8a7f72;letter-spacing:1px;
+}
+.doc-meta span{display:flex;align-items:center;gap:6px}
+.doc-meta svg{width:13px;height:13px;color:#a9834b}
+
+/* ================= 更新日志 ================= */
+.log{padding:40px 46px 16px}
+
+.log-item{
+  position:relative;
+  display:grid;grid-template-columns:80px 1fr;gap:28px;
+  padding-bottom:34px;
+}
+.log-item::before{          /* 时间轴竖线 */
+  content:"";position:absolute;left:93px;top:14px;bottom:0;width:1px;
+  background:linear-gradient(180deg,rgba(217,119,6,.5),rgba(217,119,6,.12));
+}
+.log-item:last-child::before{display:none}
+.log-item::after{           /* 节点 */
+  content:"";position:absolute;left:89px;top:11px;
+  width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,#fde68a,#d97706);
+  box-shadow:0 0 0 3px rgba(217,119,6,.16),0 0 12px rgba(255,215,0,.45);
+}
+
+.log-date{
+  text-align:right;padding-top:2px;
+  line-height:1.3;
+}
+.log-date b{
+  display:block;font-size:19px;font-weight:700;color:#f5d98c;letter-spacing:1px;
+}
+.log-date span{display:block;margin-top:4px;font-size:11.5px;color:#6f6559;letter-spacing:1.5px}
+
+.log-card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,215,0,.035),rgba(255,255,255,.012));
+  border:1px solid rgba(146,64,14,.3);border-radius:11px;
+  padding:20px 24px 8px;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.log-card:hover{
+  border-color:rgba(255,215,0,.32);
+  box-shadow:0 14px 34px rgba(0,0,0,.4);
+  transform:translateY(-1px);
+}
+.log-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 11px;border-radius:999px;margin-bottom:12px;
+  font-size:11.5px;letter-spacing:1.5px;
+  background:rgba(120,53,15,.3);border:1px solid rgba(146,64,14,.45);
+  color:#e0a954;
+}
+.log-tag.hot{
+  background:rgba(139,0,0,.28);border-color:rgba(255,69,0,.4);color:#ff9f6e;
+}
+
+.log-list{list-style:none;counter-reset:li;padding:0;margin:0}
+.log-list li{
+  position:relative;counter-increment:li;
+  padding-left:26px;margin-bottom:12px;
+  font-size:15.5px;color:#c6c0b6;line-height:1.95;letter-spacing:.3px;
+}
+.log-list li::before{
+  content:counter(li);
+  position:absolute;left:0;top:.34em;
+  width:18px;height:18px;border-radius:5px;
+  display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#2a1a06;
+  background:linear-gradient(135deg,#f5c451,#c8902c);
+}
+.log-list li b{color:#fbd786;font-weight:700}
+.log-list li em{font-style:normal;color:#ff9f6e}
+
+/* 底部操作 */
+.doc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 46px;border-top:1px solid rgba(146,64,14,.28);
+  background:rgba(0,0,0,.25);
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:9px;
+  font-size:14px;color:#f0d79a;letter-spacing:1px;
+  border:1px solid rgba(146,64,14,.55);background:rgba(120,53,15,.18);
+  transition:.22s;
+}
+.back:hover{background:rgba(120,53,15,.35);color:#fde68a;transform:translateX(-2px)}
+.back svg{width:15px;height:15px}
+.doc-foot .hint{font-size:12.5px;color:#6d6355;letter-spacing:1px}
+
+/* 页脚 */
+.site-foot{
+  padding:30px 20px 36px;text-align:center;
+  border-top:1px solid rgba(146,64,14,.2);
+  background:#070605;
+}
+.site-foot p{font-size:12.5px;color:#6b6155;line-height:2;letter-spacing:.6px}
+.site-foot .note{margin-top:10px;font-size:11.5px;color:#4d453c}
+
+/* 响应式 */
+@media (max-width:900px){
+  .nav a{padding:8px 13px;font-size:14px;letter-spacing:0}
+  .nav a svg{display:none}
+}
+@media (max-width:680px){
+  .header-in{padding:0 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
+  .brand-txt h1{font-size:16px;letter-spacing:1px}
+  .brand-txt p{font-size:10px}
+  .nav{gap:2px}
+  .nav a{padding:7px 10px;font-size:13.5px}
+  .page{padding:88px 14px 50px}
+  .doc-head{padding:28px 22px 22px}
+  .doc-head::after{left:22px;right:22px}
+  .log{padding:26px 18px 6px}
+  .log-item{grid-template-columns:1fr;gap:10px;padding-bottom:26px;padding-left:22px}
+  .log-item::before{left:4px;top:12px}
+  .log-item::after{left:0;top:8px}
+  .log-date{display:flex;align-items:baseline;gap:8px;text-align:left;padding-top:0}
+  .log-date b{font-size:16.5px}
+  .log-date span{margin-top:0}
+  .log-card{padding:16px 18px 6px}
+  .log-list li{font-size:14.8px}
+  .doc-foot{padding:18px 22px}
+}
+</style>
+</head>
+<body data-page-node-id="tYyVGhWOEfnh6AyJxjmAOX">
+
+<header data-page-node-id="5PL8y4DJqqQdpgB3GkdBk5" class="header">
+  <div data-page-node-id="gADH6NPz1icsNlJrtTiPup" class="header-in">
+    <div data-page-node-id="Zr3flXh3n7bYzl9xf5Q98s" class="brand">
+      <div data-page-node-id="BV33waisuZPfaiC1mi2C9Z" class="brand-mark">
+        <svg data-page-node-id="rIV8PD9CM83Owi0BRo3plT" width="20" height="20" viewBox="0 0 512 512" fill="currentColor"><path data-page-node-id="JAp3tCnijzUEZ9RtvlXkxy" d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3z"></path></svg>
+      </div>
+      <div data-page-node-id="cx1N7Cjxc0uFLdJpDYzNil" class="brand-txt">
+        <h1 data-page-node-id="bPTe7pyAnGAKZMS2NYgCwq">天下复古</h1>
+        <p data-page-node-id="pB5V1P39DsdTDaQHIc0RmQ">176~180 轻复古</p>
+      </div>
+    </div>
+
+    <nav data-page-node-id="65uTE3BfNHCuhtp6nhiQXb" class="nav">
+      <a data-page-node-id="0WcRDHKdTgVEFErY8EfcGT" href="index.html">
+        <svg data-page-node-id="5JzHvn2e4DwdB2xE8m69UU" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="zylhDqdiSMcpaWvuCeE9iU" d="M3 10.5L12 3l9 7.5"></path><path data-page-node-id="JENJkDxIEpZ1wVezmlvgTU" d="M5 9.5V21h14V9.5"></path></svg>
+        首页
+      </a>
+      <a data-page-node-id="KgmociFLgR9uerBIH9R9w5" href="guide.html">
+        <svg data-page-node-id="tEp8SrDP9VJJGYjp1tWrlk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="ndExtNevCyLmrFkB9jIQo7" d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"></path><path data-page-node-id="FkpWiaja37xhRfjjlaPeyM" d="M8 7h7M8 11h7"></path></svg>
+        攻略
+      </a>
+      <a data-page-node-id="kKgU6MQL54qXb46M468YS5" href="updates.html" class="on">
+        <svg data-page-node-id="dUt33d0a6wEdjRdWxG1tDu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="eQWaISwMGndZ1GG9kfa6zN" cx="12" cy="12" r="9"></circle><path data-page-node-id="HDvy2AV9GrjllQjqJRjQiH" d="M12 7v5l3.5 2"></path></svg>
+        更新
+      </a>
+      <a data-page-node-id="aSdUqRhBNx26VxHuLoFFns" href="service.html">
+        <svg data-page-node-id="qA5DLP51mtt1WoQYfw9gIE" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="DwEVHCwA2mcx5mNDaFXdDA" d="M4 13a8 8 0 0 1 16 0"></path><rect data-page-node-id="qEWyZiq0AiIDYTIsD9EmgG" x="2.5" y="13" width="4" height="7" rx="2"></rect><rect data-page-node-id="P1QLHpcwiI8Q1tKKydmA7r" x="17.5" y="13" width="4" height="7" rx="2"></rect><path data-page-node-id="If6uIhwLoInCmuz1ZeZTHK" d="M19.5 20a3.5 3.5 0 0 1-3.5 3.5h-2"></path></svg>
+        客服
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main data-page-node-id="NhAkWMKfBo0FMRWkIHRI1k" class="page">
+  <div data-page-node-id="BhoCnfhT9Djonidm2fwRIE" class="shell">
+
+    <div data-page-node-id="b3NbiqYdacReFElJLKvp6n" class="crumb">
+      <a data-page-node-id="AQq6UwBQ8PGNZuOlv5AfYQ" href="index.html">首页</a><i data-page-node-id="XXDJdEqDk50ypT96WZEPjK">/</i><span data-page-node-id="kVcPAyqq7UqpmjBsYSmFpF">更新</span>
+    </div>
+
+    <article data-page-node-id="E81Q57W6Nwfk1M9GyOFsia" class="doc">
+      <div data-page-node-id="zH8FxPMq0ho5ZTxbYkUXTc" class="doc-head">
+        <div data-page-node-id="OlpBr0PHnuwCr8S4oVAjGD" class="kicker">版 本 日 志</div>
+        <h1 data-page-node-id="Pkfg48fUM9XfdUcgJQlsA4">天下复古 · 历史更新</h1>
+        <div data-page-node-id="4L3lVWJWxZlyIEnPPwvfDm" class="doc-meta">
+          <span data-page-node-id="nEPxbNuhgbdHPlJVuKwAGT">
+            <svg data-page-node-id="y1xbfGyCgABVgIeMC7Xmb1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect data-page-node-id="wldPPepOcXCNTSWAWmk7tX" x="3.5" y="5" width="17" height="15" rx="2"></rect><path data-page-node-id="FJNIx76QI4WMB8XrnAsLpe" d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+            最近更新 2026-11-29
+          </span>
+          <span data-page-node-id="SRkhV4C9FwRo9RpNUCBlNR">
+            <svg data-page-node-id="vEDZ0qlO82lckhXbPCqzOo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="HdvXp9iWz43mtpogd6BmfH" d="M4 6h16M4 12h10M4 18h13"></path></svg>
+            共 3 次更新 · 9 项调整
+          </span>
+        </div>
+      </div>
+
+      <div data-page-node-id="668EFIXi2YlORijNjGG8I5" class="log">
+
+        <div data-page-node-id="Y17nCrSJRmwY4CYeAzSLVT" class="log-item">
+          <div data-page-node-id="wHKXNMdhML57SumVXfDQJX" class="log-date"><b data-page-node-id="IwvJVgYtoIKHJrDgdEvHf1">11.29</b><span data-page-node-id="bFuk769Siex78CeDtEJGBl">2026</span></div>
+          <div data-page-node-id="jkPu35Mz9moRsO0GNGjH4f" class="log-card">
+            <div data-page-node-id="0497Mk9ACoC7u4O4WJFs5C" class="log-tag hot">最新版本</div>
+            <ol data-page-node-id="ASHnpx3TUQ4tNPgkvzwHXn" class="log-list">
+              <li data-page-node-id="gkpY8vrHdFKmJ7DRmMhRu2">优化「沙城送财兽」的产出，<b data-page-node-id="GIMxUsHCHvoD9HYIcGBylO">大幅增加金条</b>的掉落数量。</li>
+              <li data-page-node-id="ml2FkMcKCmCZaf7DhCm1HI">降低了<b data-page-node-id="IYalTIAuwyteOOjCNRuq6P">顶赞 · 群雄霸主</b>的充值要求；降低了白嫖玩家使用元宝购买顶赞的要求，对散人更友好。</li>
+              <li data-page-node-id="rHD1GlG1ySGZfCOoCfwmGX">提高了驯马草原驯马师的刷新数量。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div data-page-node-id="I1REWXAcuIxkwr71kuv6bF" class="log-item">
+          <div data-page-node-id="g3KGuzfKyhoKNHwjtV2efY" class="log-date"><b data-page-node-id="BHkF1ppWRtNXK9A1stpZIA">11.21</b><span data-page-node-id="M1D6CpHJWGWmdR7BAUFXZF">2026</span></div>
+          <div data-page-node-id="Z4NzuXGf5jL1ApXMdT7YET" class="log-card">
+            <div data-page-node-id="ubijPrL3qnCSNnrmk0APkn" class="log-tag">版本更新</div>
+            <ol data-page-node-id="BuG1IJIQYmV3l2XGm10itV" class="log-list">
+              <li data-page-node-id="mfEcceebDIDFZ1xhiJ6CFo">大幅提高<b data-page-node-id="VajpyCE5OcnOxgr2ekMzwV">六大重装</b>的爆率，增加 <b data-page-node-id="ctqRvPFtv0DmHYAjxKwjVU">1 万血</b>及 <b data-page-node-id="qFVRj29K7WBz8oSe0AeTWD">3 万 2 血</b>量 BOSS 的爆率。</li>
+              <li data-page-node-id="H3E0opSgXXNcMd42TTtXiJ">新增地图<b data-page-node-id="HygBIOex8S4sP56oZhX8sl">「第一关外」</b>。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div data-page-node-id="qqfbBK63kJL1PLVr3FRWHO" class="log-item">
+          <div data-page-node-id="iWtQOdkTNYuFDonw8lGbFe" class="log-date"><b data-page-node-id="BXiGXpFUiwUMvkw37yh3oQ">11.14</b><span data-page-node-id="8vkRnSp77rjTXoBeMhkEAG">2026</span></div>
+          <div data-page-node-id="RBz61K91HaYGzoz1zJXlxT" class="log-card">
+            <div data-page-node-id="vqE0yZ2CTpRU3nN66UTZtN" class="log-tag">版本更新</div>
+            <ol data-page-node-id="N4PSH36f0scAUHuMLdIhlJ" class="log-list">
+              <li data-page-node-id="G77AMOv0cps5VNSbz9JdeH" style="white-space:pre-wrap">新增<b data-page-node-id="gBRTO1Z5anBE6Txq27ZrOq">「火龙神殿」队长专属奖励</b></li>
+              <li data-page-node-id="Onv5cc5t3n720RHiqhpn9d" style="white-space:pre-wrap">降低火龙神殿总体难度，提高火龙神爆率。</li>
+              <li data-page-node-id="4ItOfahSgDvO1dAGATkdER">新增 NPC 可购买<b data-page-node-id="vzF4UeOuupSoq4ZmTW10i8">新手四格</b>，避免 PK 被爆后无装备可用。</li>
+              <li data-page-node-id="leoXurHd760HOHptJuco78">优化了盾牌及四格的合成路线，总体消耗不变，合成路线更丝滑。</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+
+      <div data-page-node-id="1kpxPs1u337iCb9WA1hlYY" class="doc-foot">
+        <a data-page-node-id="vrzyJfCYlIBOV2bCid0NTH" href="index.html" class="back">
+          <svg data-page-node-id="MiJSS9MGVvHVke51bJRMEN" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-page-node-id="dTPtth12oS8uRcsqJUVwzt" d="M15 6l-6 6 6 6"></path></svg>
+          返回首页
+        </a>
+        <span data-page-node-id="fFC84gVsdvCGJ7P3PYvu66" class="hint">以游戏内实际更新为准</span>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer data-page-node-id="N6PQq3P1uRJdvMw1Fw88TP" class="site-foot">
+  <p data-page-node-id="pp8vYrugGy2gohGBeyKeVm">抵制不良游戏　拒绝盗版游戏　注意自我保护　谨防受骗上当</p>
+  <p data-page-node-id="XsYUWz8V47ZludOofSuGew">适度游戏益脑　沉迷游戏伤身　合理安排时间　享受健康生活</p>
+  <p data-page-node-id="Y2M3FLhPibDRLx2IwlDOl5" class="note">演示页面</p>
+</footer>
+
+<div data-page-node-id="22Lk2paeUsN8NqfCBGwT1E" class="toast" id="toast" style="position:fixed;left:50%;bottom:46px;transform:translate(-50%,16px);padding:11px 22px;border-radius:10px;z-index:99;background:rgba(20,14,8,.96);border:1px solid rgba(146,64,14,.55);color:#fbbf24;font-size:13.5px;letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.5)"></div>
+
+<script data-page-node-id="56SmEBcifSS8tdNevC8jFk" data-pnid-children="nUX2jPErBwImijA8h9M8GO">
+(function(){
+  var toastEl = document.getElementById('toast');
+  var timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.opacity = 1;
+    toastEl.style.transform = 'translate(-50%,0)';
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      toastEl.style.opacity = 0;
+      toastEl.style.transform = 'translate(-50%,16px)';
+    }, 1900);
+  }
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      toast('「' + el.dataset.page + '」页面待接入');
+    });
+  });
+})();
+</script>
+
+
+</body></html>

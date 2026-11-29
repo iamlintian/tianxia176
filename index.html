@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="vFZ7MxMFMCx5rJ8yGmNCyZ">
+<head data-page-node-id="EifkMPt2QRq0RGJX6BuG4E">
+<meta charset="UTF-8" data-page-node-id="rHmk6ZHaVbq0JsAreehJ2m">
+<meta name="viewport" content="width=device-width,initial-scale=1" data-page-node-id="PKqySO7i6Y9DSSnkBCeVB3">
+<title>天下复古 · 176~180 轻复古</title>
+<style>
+:root{
+  --bg:#0a0a0a;
+  --panel:#0f0f0f;
+  --panel-2:#1a1510;
+  --gold:#FFD700;
+  --amber:#d97706;
+  --amber-lt:#f5c451;
+  --red:#8B0000;
+  --orange:#FF4500;
+  --txt:#d4d4d4;
+  --dim:#9ca3af;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* ================= 顶部导航 ================= */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:64px;
+  background:linear-gradient(90deg,#0f0f0f,#1a1510,#0f0f0f);
+  border-bottom:1px solid rgba(120,53,15,.5);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+}
+.header-in{
+  height:100%;max-width:1200px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;flex:0 0 40px;
+  background:linear-gradient(135deg,#92400e,#d97706);
+  display:grid;place-items:center;color:#fde68a;
+  box-shadow:inset 0 0 12px rgba(255,220,120,.25);
+}
+.brand-txt h1{font-size:19px;font-weight:700;color:#f59e0b;letter-spacing:2px;line-height:1.25}
+.brand-txt p{font-size:11px;color:var(--dim);letter-spacing:1.5px}
+
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:8px;
+  font-size:15px;color:#d1d5db;font-weight:500;letter-spacing:1px;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.nav a svg{width:15px;height:15px;opacity:.9}
+.nav a:hover{color:#f59e0b;background:rgba(120,53,15,.22)}
+.nav a.on{
+  color:#fbbf24;background:#78350f;
+  box-shadow:0 6px 18px rgba(120,53,15,.35);
+}
+
+/* 顶部导航右侧在线人数已移除 */
+
+/* ================= 首屏 ================= */
+.hero{
+  position:relative;min-height:100vh;height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:84px 20px 40px;
+}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-veil{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(26,26,26,.82) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.92) 100%),
+    radial-gradient(ellipse 60% 50% at 50% 62%,rgba(255,69,0,.10),transparent 70%);
+}
+.vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%);
+}
+
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{
+  position:absolute;bottom:-10px;width:2px;height:2px;border-radius:50%;
+  background:#ffb066;box-shadow:0 0 6px 1px rgba(255,140,60,.6);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.85}
+  100%{transform:translate3d(28px,-92vh,0);opacity:0}
+}
+
+.hero-in{position:relative;z-index:10;text-align:center;width:100%;max-width:960px}
+
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:999px;margin-bottom:26px;
+  background:rgba(69,26,3,.4);border:1px solid rgba(146,64,14,.5);
+  color:#f59e0b;font-size:13.5px;font-weight:500;letter-spacing:2px;
+}
+.badge svg{width:15px;height:15px}
+
+.title{
+  font-size:clamp(28px,5vw,62px);
+  font-weight:700;line-height:1.22;letter-spacing:4px;
+  background:linear-gradient(90deg,#b45309,#fbbf24 45%,#fde68a 55%,#b45309);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(217,119,6,.28));
+}
+.sub{
+  margin-top:14px;font-size:clamp(15px,1.7vw,20px);
+  color:#9ca3af;letter-spacing:6px;text-indent:6px;
+}
+
+/* 四个按钮：两行两列 */
+.actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin:44px auto 0;max-width:600px;
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  padding:14px 20px;border-radius:10px;cursor:pointer;text-align:left;
+  border:2px solid transparent;transition:all .28s ease;
+}
+.btn svg{width:20px;height:20px;flex:0 0 20px}
+.btn-txt{display:flex;flex-direction:column;line-height:1.28}
+.btn-txt b{font-size:17px;font-weight:700;letter-spacing:2px}
+.btn-txt i{font-size:11.5px;font-style:normal;letter-spacing:.5px;opacity:.7;margin-top:3px}
+
+.btn-primary{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(120deg,#8B0000,#FF4500 72%,#ff6a2a);
+  box-shadow:0 12px 32px rgba(139,0,0,.45);
+}
+.btn-primary:hover{
+  background:linear-gradient(120deg,#FF4500,#8B0000);
+  box-shadow:0 14px 38px rgba(255,69,0,.5);
+  transform:translateY(-2px) scale(1.015);
+}
+.btn-gold{
+  color:var(--gold);border-color:rgba(255,215,0,.85);
+  background:rgba(255,215,0,.05);
+}
+.btn-gold:hover{
+  background:rgba(255,215,0,.13);transform:translateY(-2px) scale(1.015);
+  box-shadow:0 12px 28px rgba(255,215,0,.18);
+}
+.btn-steel{
+  color:#cbd5e1;border-color:rgba(148,163,184,.5);
+  background:rgba(148,163,184,.07);
+}
+.btn-steel:hover{
+  color:#e8eef5;border-color:rgba(148,163,184,.85);
+  background:rgba(148,163,184,.16);transform:translateY(-2px) scale(1.015);
+}
+.btn-green{
+  color:#4ade80;border-color:rgba(7,193,96,.6);
+  background:rgba(7,193,96,.07);
+}
+.btn-green:hover{
+  background:rgba(7,193,96,.16);transform:translateY(-2px) scale(1.015);
+  box-shadow:0 12px 28px rgba(7,193,96,.16);
+}
+.btn:active{transform:translateY(0) scale(.995)}
+
+/* 演示说明 */
+.demo-note{
+  position:absolute;left:0;right:0;bottom:14px;z-index:10;text-align:center;
+  font-size:11.5px;color:rgba(255,255,255,.28);letter-spacing:1px;
+}
+
+/* 轻提示 */
+.toast{
+  position:fixed;left:50%;bottom:46px;transform:translate(-50%,16px);
+  padding:11px 22px;border-radius:10px;z-index:99;
+  background:rgba(20,14,8,.96);border:1px solid rgba(146,64,14,.55);
+  color:#fbbf24;font-size:13.5px;letter-spacing:1px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= 响应式 ================= */
+@media (max-width:900px){
+  .nav a{padding:8px 13px;font-size:14px;letter-spacing:0}
+  .nav a svg{display:none}
+}
+@media (max-width:680px){
+  .header-in{padding:0 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
+  .brand-txt h1{font-size:16px;letter-spacing:1px}
+  .brand-txt p{font-size:10px}
+  .nav{gap:2px}
+  .nav a{padding:7px 10px;font-size:13.5px}
+  .hero{padding:76px 16px 34px}
+  .badge{font-size:12px;padding:7px 14px;letter-spacing:1px;margin-bottom:20px}
+  .title{letter-spacing:2px}
+  .sub{letter-spacing:3px;text-indent:3px;margin-top:10px}
+  .actions{gap:10px;margin-top:32px;max-width:100%}
+  .btn{padding:12px 10px;gap:8px;border-radius:9px}
+  .btn svg{width:16px;height:16px;flex:0 0 16px}
+  .btn-txt b{font-size:14.5px;letter-spacing:1px}
+  .btn-txt i{display:none}
+  .demo-note{font-size:10.5px}
+}
+</style>
+</head>
+<body data-page-node-id="iS3I87mBIUEeBR0Lv7bh1W">
+
+<header class="header" data-page-node-id="NAQgEBPmCcHnFXAV7KWYYN">
+  <div class="header-in" data-page-node-id="F4LG8VGKuvqjevVeKGRZzb">
+    <div class="brand" data-page-node-id="GLeqAYA0kY56Tv9VhYl6UX">
+      <div class="brand-mark" data-page-node-id="4zzgxT7P2pcxetsx6DBS1Z">
+        <svg width="20" height="20" viewBox="0 0 512 512" fill="currentColor" data-page-node-id="3HJBeILuxRTcfjtfFfCOV3"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3z" data-page-node-id="ajaJ6zO7LydO0GpSjswVhJ"/></svg>
+      </div>
+      <div class="brand-txt" data-page-node-id="MbOUelBBcOq4ngz051q14Q">
+        <h1 data-page-node-id="hjhCDdNhmcvzj2moaiZcgx">天下复古</h1>
+        <p data-page-node-id="VEXEvO5YNdSFAzQNWPpsGF">176~180 轻复古</p>
+      </div>
+    </div>
+
+    <nav class="nav" data-page-node-id="NGbziPkWDzrUEvP79OaGp9">
+      <a href="index.html" class="on" data-page-node-id="LTbm0TZCOZaHh58KHhctwB">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="Cp74NKFQHyZDo6CmtbPFFg"><path d="M3 10.5L12 3l9 7.5" data-page-node-id="r3Jq2EPiHz8xnf2jeHYb41"/><path d="M5 9.5V21h14V9.5" data-page-node-id="lHEGu3YvHK7lnXE0m4JxGJ"/></svg>
+        首页
+      </a>
+      <a href="guide.html" data-page-node-id="kO1gEf1vt4BeeARdeRCcxz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="YKXStUsrUqhWA948KsgRuz"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z" data-page-node-id="uixxHTHubmOYaksxHNyA1q"/><path d="M8 7h7M8 11h7" data-page-node-id="OtGqzuAHie9pPuklw49zC4"/></svg>
+        攻略
+      </a>
+      <a href="updates.html" data-page-node-id="OWNOoVI2h6qGcCRKjjiSDo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="04pXR2MfMZPBYuQP5JslEJ"><circle cx="12" cy="12" r="9" data-page-node-id="85xu8nBwzdNBCCHsovVSEv"/><path d="M12 7v5l3.5 2" data-page-node-id="MLrga0CfPFhBl1GT1OsqHi"/></svg>
+        更新
+      </a>
+      <a href="service.html" data-page-node-id="UwDAw8MQqIB3PkjK7F3O7E">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="VNBwvapTRTaryHourbrtee"><path d="M4 13a8 8 0 0 1 16 0" data-page-node-id="9Yem7xN9eWi9lKeM3rWSmY"/><rect x="2.5" y="13" width="4" height="7" rx="2" data-page-node-id="wtojpcTVfGemWdQmyrIbbP"/><rect x="17.5" y="13" width="4" height="7" rx="2" data-page-node-id="DmxfYjwLQjhW0NaffFyXAO"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 3.5h-2" data-page-node-id="YKG95NGknVpg3nwnv2n6cK"/></svg>
+        客服
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<section class="hero" data-page-node-id="BWlU5y9nlKFlnHr8U3AxaN">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-page-node-id="tRaUbTCDJYG5XFHamCtexn">
+    <defs data-page-node-id="H3V5lAllQAz37mEWIWpspY">
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1" data-page-node-id="jnLqA3T4GlL90Lasn8wmSA">
+        <stop offset="0%" stop-color="#0b0a0a" data-page-node-id="DXj8YsBoa1xANQs5QNIZto"/>
+        <stop offset="46%" stop-color="#2a1712" data-page-node-id="MrDdguEQv5k8dZeikFTFVD"/>
+        <stop offset="70%" stop-color="#4a1f12" data-page-node-id="DUVKvx0eZTcZIFmJFBMnBL"/>
+        <stop offset="100%" stop-color="#120a08" data-page-node-id="cDHoWAtZvAYO54hP4WjQez"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%" data-page-node-id="mnlcy5CtnrSDjFbEnPftYA">
+        <stop offset="0%" stop-color="#ff6a1e" stop-opacity=".55" data-page-node-id="clrw8OqLtRDmNXwxBcgkSs"/>
+        <stop offset="45%" stop-color="#c2410c" stop-opacity=".22" data-page-node-id="gXXhARQHDiRgM5HVtilrBB"/>
+        <stop offset="100%" stop-color="#c2410c" stop-opacity="0" data-page-node-id="bRtTn3neSzETCJxGExTPqK"/>
+      </radialGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1" data-page-node-id="GHsrXRYgM4o9Hiuzo7BxmA">
+        <stop offset="0%" stop-color="#3b2118" data-page-node-id="xQsQLXzvBmQlX855PQIOb4"/>
+        <stop offset="100%" stop-color="#150c09" data-page-node-id="HJcK9xIrMMYcxjGOMgWdG4"/>
+      </linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1" data-page-node-id="pf1WOivx1QEWCUN05Lg4Ld">
+        <stop offset="0%" stop-color="#24130f" data-page-node-id="Kp30YrswZeUbTVH8XQyXxu"/>
+        <stop offset="100%" stop-color="#0e0706" data-page-node-id="FxDPtEvRZdbBY41OzD5KIY"/>
+      </linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1" data-page-node-id="aBzvWAVBJ4xuVufdwENBgl">
+        <stop offset="0%" stop-color="#180d0a" data-page-node-id="yGlvXiIBZV43j7cyeCvE1e"/>
+        <stop offset="100%" stop-color="#070404" data-page-node-id="sdOkqxmkFP1cKdOulBuggd"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#sky)" data-page-node-id="R0muTk8iyOH1jeiVHDOblr"/>
+    <ellipse cx="800" cy="660" rx="700" ry="330" fill="url(#glow)" data-page-node-id="lKufuHsM32uh0nHEAqZMnL"/>
+
+    <path d="M0 620 L150 520 L280 590 L420 470 L560 560 L700 500 L830 575 L980 480 L1120 570 L1270 505 L1420 585 L1600 520 L1600 900 L0 900 Z" fill="url(#far)" opacity=".9" data-page-node-id="hqWVrRoWYmCXdXWFA3aNkn"/>
+    <path d="M0 700 L180 640 L340 705 L500 620 L660 690 L820 630 L990 700 L1150 645 L1320 705 L1470 650 L1600 700 L1600 900 L0 900 Z" fill="url(#mid)" data-page-node-id="YCEqFR14Cr5b2jpmvl5nHn"/>
+
+    <g fill="url(#wall)" data-page-node-id="n7f4p9OBxL6Nnx5d7oTKVF">
+      <rect x="300" y="545" width="1000" height="200" data-page-node-id="y7ymoq8puJFglxbsA4a0EF"/>
+      <g data-page-node-id="tdBhLn1Kty50zV2sXdeAkQ">
+        <rect x="300" y="515" width="46" height="32" data-page-node-id="ERe6gPYPVWsMB2BQ5hw2i2"/><rect x="368" y="515" width="46" height="32" data-page-node-id="0HAi3vAgLzlnQvc3WrVbhe"/>
+        <rect x="436" y="515" width="46" height="32" data-page-node-id="LLNyDKt16qsbdM91h72IER"/><rect x="504" y="515" width="46" height="32" data-page-node-id="iBcHvLLnZX4FQ8WccqEc4Y"/>
+        <rect x="572" y="515" width="46" height="32" data-page-node-id="SzYWO8AZBGYJbu5u0A86zf"/><rect x="640" y="515" width="46" height="32" data-page-node-id="3mr7EgdJIbmK8vWlIgr07I"/>
+        <rect x="880" y="515" width="46" height="32" data-page-node-id="NX6OcePsxgY2LfqBpR8bNH"/><rect x="948" y="515" width="46" height="32" data-page-node-id="tN36N1CHJSfr5ZRK993Kyr"/>
+        <rect x="1016" y="515" width="46" height="32" data-page-node-id="71HzSCpjYY1vyBA6658g8p"/><rect x="1084" y="515" width="46" height="32" data-page-node-id="X5mDPSR6tF9B689veLG4bF"/>
+        <rect x="1152" y="515" width="46" height="32" data-page-node-id="Y7OfnWbwg4oRMlKf2UfOmZ"/><rect x="1220" y="515" width="46" height="32" data-page-node-id="PZsIeH5vAaaheb8ecNb5Xj"/>
+      </g>
+      <rect x="290" y="470" width="110" height="275" data-page-node-id="B1EIkoZwbAOJRiNOFyzWRq"/>
+      <rect x="1200" y="470" width="110" height="275" data-page-node-id="W4wsklvfJ83hTz21iM5Z5w"/>
+      <polygon points="270,470 345,395 420,470" data-page-node-id="RMbnUQXizEh6ywHIzuVfZ6"/>
+      <polygon points="1180,470 1255,395 1330,470" data-page-node-id="Ev3zqxmKJtGkJ1DD040Ku7"/>
+      <rect x="330" y="500" width="30" height="0" data-page-node-id="BO2slogPDN4ehOoswPoH2i"/>
+      <path d="M735 745 L735 630 A65 65 0 0 1 865 630 L865 745 Z" fill="#0b0706" data-page-node-id="AKPWPFZUcms0Ulakm7QfP6"/>
+    </g>
+
+    <g fill="#7f1d1d" opacity=".85" data-page-node-id="JvRuBUQZH5n5SGgIpLT5Ku">
+      <polygon points="345,400 345,348 392,364 345,380" data-page-node-id="7GzDmHvkXuZtiXhZMEA1x1"/>
+      <polygon points="1255,400 1255,348 1302,364 1255,380" data-page-node-id="GBul4RamsMGQiH5y0XDXM3"/>
+    </g>
+
+    <circle cx="760" cy="700" r="6" fill="#ffb066" opacity=".9" data-page-node-id="0qk3kCon8RcsNgyAGZRy2C"/>
+    <circle cx="840" cy="700" r="6" fill="#ffb066" opacity=".9" data-page-node-id="aUOOQsWqoVrAByesrOV8bK"/>
+    <circle cx="760" cy="700" r="26" fill="#ff7a2f" opacity=".16" data-page-node-id="VZnZGpblIwMTA9fnq2MiiO"/>
+    <circle cx="840" cy="700" r="26" fill="#ff7a2f" opacity=".16" data-page-node-id="MkRE6EoomSCCK9hi72ZSbU"/>
+
+    <path d="M0 760 Q400 726 800 758 T1600 748 L1600 900 L0 900 Z" fill="#050303" data-page-node-id="34rhGt46OnuMZSOObeoQzG"/>
+  </svg>
+
+  <div class="hero-veil" data-page-node-id="zI4ESqYn4j818LwsIDoUk7"></div>
+  <div class="embers" id="embers" data-page-node-id="vaSeD0QjHikzoNOtunbD8G"></div>
+  <div class="vignette" data-page-node-id="8vwnspQZEwStuAAiLpnXM3"></div>
+
+  <div class="hero-in" data-page-node-id="4PY2qouUOY6QBld4AuylFG">
+    <div class="badge" data-page-node-id="xOOekOhPwaxzXVxxsPc8FJ">
+      <svg viewBox="0 0 512 512" fill="currentColor" data-page-node-id="V9nB9kccHcto8kaxtKhlnq"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3z" data-page-node-id="d2WLmI4XPky2wA8OVOQtMX"/></svg>
+      经典复古 · 长期运营
+    </div>
+
+    <h1 class="title" data-page-node-id="EWuehm7QoXSTd3DgVIsLeK">天下复古 · 176~180 轻复古</h1>
+    <p class="sub" data-page-node-id="8MiBJQSKKXbkxvCuv1bLYL">经典版本重现 · 兄弟再聚</p>
+
+    <div class="actions" data-page-node-id="3RjzZLgtHdhD36KTi7ebJw">
+      <a href="#" class="btn btn-primary" id="dlBtn" data-page-node-id="F9NbJ3ZizHNauiRqvbfpJp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="1qDoA8y9UIxKKr2QI016nf"><path d="M12 3v12" data-page-node-id="1PdXVvXBAqUKT00udccDD1"/><path d="M7 11l5 5 5-5" data-page-node-id="IhP2LBJi4vIFrtH9sJL8sa"/><path d="M4 20h16" data-page-node-id="tRKD1BESH2CK2aMfKcsUDl"/></svg>
+        <span class="btn-txt" data-page-node-id="mB008oYj7LHAglWHfPE7S1"><b data-page-node-id="HQ198Iy5CrdEgAGiNEwkaQ">立即下载</b></span>
+      </a>
+      <a href="guide.html" class="btn btn-gold" data-page-node-id="UVcIGgtOEtYliyE15etc1U">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="EbATegCNKZTpFOT2sp4Qin"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z" data-page-node-id="ZIbiqE65cPnWXd8HDVtYcH"/><path d="M8 7h7M8 11h7M8 15h4" data-page-node-id="XMDbHZpThBURoe2DARZipU"/></svg>
+        <span class="btn-txt" data-page-node-id="kqtHbyodVEoq16xtWuxu6d"><b data-page-node-id="daK4p2bKzagAl7FvOYofGl">查看攻略</b><i data-page-node-id="vMlqpYkRctMGesXnjIYbTM">新手 / 特色 / 职业</i></span>
+      </a>
+      <a href="updates.html" class="btn btn-steel" data-page-node-id="TefUIBEpaBw5bd2E1Xu5qG">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="Fugi7pmIT3AkLZNiRF77aC"><circle cx="12" cy="12" r="9" data-page-node-id="IXJUEhelLYzNf18lHy4CJA"/><path d="M12 7v5l3.5 2" data-page-node-id="12RCgCMpqh3zbhFZDKr6hJ"/></svg>
+        <span class="btn-txt" data-page-node-id="PwFCn32L3iO2xuezoXKRiN"><b data-page-node-id="ib8J6ZfI2vpbnAcYOQBxPB">历史更新</b><i data-page-node-id="SwcYaNft7NkirTo9QBa6oO">版本日志 / 改动公示</i></span>
+      </a>
+      <a href="service.html" class="btn btn-green" data-page-node-id="jHLmUrtojM6zB1LfcTVH4e">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="FRWjB5N2jvehBj6H72mA9k"><path d="M4 13a8 8 0 0 1 16 0" data-page-node-id="RbYNCqUIUJLasWceywTt2F"/><rect x="2.5" y="13" width="4" height="7" rx="2" data-page-node-id="vJ9r61sp6A5PwFtud8IL8G"/><rect x="17.5" y="13" width="4" height="7" rx="2" data-page-node-id="lCvGYfwdGKLdVtgswDewKf"/></svg>
+        <span class="btn-txt" data-page-node-id="A3m2bWLCdtz0Exq5n4L6Gf"><b data-page-node-id="QE2wSfHDAV7TQoNzLdoiVW">联系客服</b><i data-page-node-id="C0f9GGBNbmGSVs3bl3WXYo">在线答疑 / 问题反馈</i></span>
+      </a>
+    </div>
+  </div>
+
+  <p class="demo-note" data-page-node-id="WCx3UgjL4qhTx7CCPAPL1f">演示页面 · 下载入口未接入任何文件</p>
+</section>
+
+<div class="toast" id="toast" data-page-node-id="rK8H93Jy0onyK8dZqZmSRS"></div>
+
+<script>
+(function(){
+  var embers = document.getElementById('embers');
+  for (var i = 0; i < 26; i++) {
+    var d = document.createElement('i');
+    d.className = 'ember';
+    d.style.left = (Math.random() * 100) + '%';
+    d.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
+    d.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+    d.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+    d.style.width = d.style.height = (1.5 + Math.random() * 2).toFixed(1) + 'px';
+    embers.appendChild(d);
+  }
+
+  var toastEl = document.getElementById('toast');
+  var timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
+  }
+
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      var p = el.dataset.page;
+      if (p === '首页') return;
+      toast('「' + p + '」页面待接入');
+    });
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    toast('下载入口为占位，未接入任何客户端文件');
+  });
+})();
+</script>
+</body>
+</html>

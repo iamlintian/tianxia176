@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新手攻略 · 天下复古</title>
+<style>
+:root{
+  --bg:#0a0a0a;
+  --panel:#0f0f0f;
+  --panel-2:#1a1510;
+  --gold:#FFD700;
+  --amber:#d97706;
+  --amber-lt:#f5c451;
+  --red:#8B0000;
+  --orange:#FF4500;
+  --txt:#d4d4d4;
+  --dim:#9ca3af;
+  --line:rgba(146,64,14,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.9;
+}
+a{text-decoration:none;color:inherit}
+
+/* ================= 顶部导航（与首页一致） ================= */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:64px;
+  background:linear-gradient(90deg,#0f0f0f,#1a1510,#0f0f0f);
+  border-bottom:1px solid rgba(120,53,15,.5);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+}
+.header-in{
+  height:100%;max-width:1200px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:40px;height:40px;border-radius:10px;flex:0 0 40px;
+  background:linear-gradient(135deg,#92400e,#d97706);
+  display:grid;place-items:center;color:#fde68a;
+  box-shadow:inset 0 0 12px rgba(255,220,120,.25);
+}
+.brand-txt h1{font-size:19px;font-weight:700;color:#f59e0b;letter-spacing:2px;line-height:1.25}
+.brand-txt p{font-size:11px;color:var(--dim);letter-spacing:1.5px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:8px;
+  font-size:15px;color:#d1d5db;font-weight:500;letter-spacing:1px;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+.nav a svg{width:15px;height:15px;opacity:.9}
+.nav a:hover{color:#f59e0b;background:rgba(120,53,15,.22)}
+.nav a.on{color:#fbbf24;background:#78350f;box-shadow:0 6px 18px rgba(120,53,15,.35)}
+
+/* ================= 页面骨架 ================= */
+.page{
+  min-height:100vh;padding:104px 20px 70px;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -6%,rgba(217,119,6,.14),transparent 62%),
+    var(--bg);
+}
+.shell{max-width:900px;margin:0 auto}
+
+.crumb{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:#7c7268;letter-spacing:1px;margin-bottom:18px;
+}
+.crumb a{color:#b7926a;transition:color .2s}
+.crumb a:hover{color:var(--gold)}
+.crumb i{font-style:normal;color:#4a423a}
+
+/* 文档卡片 */
+.doc{
+  background:linear-gradient(180deg,#121110,#0d0c0b);
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 22px 60px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.doc-head{
+  padding:40px 46px 30px;
+  border-bottom:1px solid rgba(146,64,14,.28);
+  background:
+    radial-gradient(ellipse 80% 100% at 12% 0%,rgba(217,119,6,.16),transparent 66%),
+    linear-gradient(180deg,rgba(255,215,0,.045),transparent);
+  position:relative;
+}
+.doc-head::after{
+  content:"";position:absolute;left:46px;right:46px;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,var(--amber),transparent 62%);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 13px;border-radius:999px;margin-bottom:16px;
+  background:rgba(120,53,15,.32);border:1px solid rgba(146,64,14,.55);
+  color:#f0b429;font-size:12px;letter-spacing:2px;
+}
+.doc-head h1{
+  font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.4;
+  color:#fbbf24;letter-spacing:2px;
+  text-shadow:0 2px 20px rgba(217,119,6,.25);
+}
+.doc-meta{
+  display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;
+  font-size:12.5px;color:#8a7f72;letter-spacing:1px;
+}
+.doc-meta span{display:flex;align-items:center;gap:6px}
+.doc-meta svg{width:13px;height:13px;color:#a9834b}
+
+/* 正文排版 */
+.doc-body{padding:38px 46px 52px}
+.doc-body > *:first-child{margin-top:0}
+
+.doc-body h2{
+  position:relative;
+  margin:42px 0 18px;padding-left:16px;
+  font-size:21px;font-weight:700;color:#f5d98c;letter-spacing:1.5px;line-height:1.5;
+}
+.doc-body h2::before{
+  content:"";position:absolute;left:0;top:.34em;bottom:.34em;width:4px;border-radius:2px;
+  background:linear-gradient(180deg,#fbbf24,#8B0000);
+}
+.doc-body h2::after{
+  content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;
+  background:linear-gradient(90deg,rgba(146,64,14,.45),transparent 72%);
+}
+.doc-body h3{
+  margin:26px 0 10px;font-size:16.5px;font-weight:700;color:#e8c98a;letter-spacing:1px;
+}
+.doc-body p{margin:0 0 15px;font-size:15.5px;color:#c6c0b6;line-height:2.05;letter-spacing:.3px}
+.doc-body b,.doc-body strong{color:#fbd786;font-weight:700}
+.doc-body em{font-style:normal;color:#ff9f6e}
+.doc-body a{color:#fbbf24;border-bottom:1px dashed rgba(251,191,36,.5)}
+
+.doc-body ul,.doc-body ol{margin:0 0 16px;padding-left:4px;list-style:none}
+.doc-body li{
+  position:relative;padding-left:20px;margin-bottom:9px;
+  font-size:15.5px;color:#c6c0b6;line-height:1.95;
+}
+.doc-body ul > li::before{
+  content:"";position:absolute;left:2px;top:.82em;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px rgba(255,215,0,.5);
+}
+.doc-body ol{counter-reset:li}
+.doc-body ol > li{counter-increment:li;padding-left:26px}
+.doc-body ol > li::before{
+  content:counter(li);
+  position:absolute;left:0;top:.34em;
+  width:18px;height:18px;border-radius:5px;
+  display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#2a1a06;
+  background:linear-gradient(135deg,#f5c451,#c8902c);
+}
+
+.doc-body .tip{
+  margin:20px 0;padding:16px 20px;border-radius:10px;
+  background:rgba(255,215,0,.055);
+  border:1px solid rgba(255,215,0,.18);
+  border-left:3px solid var(--gold);
+  font-size:14.5px;color:#cfc6b6;line-height:1.95;
+}
+.doc-body .tip b{color:var(--gold)}
+
+.doc-body .warn{
+  margin:20px 0;padding:16px 20px;border-radius:10px;
+  background:rgba(139,0,0,.14);
+  border:1px solid rgba(255,69,0,.25);
+  border-left:3px solid var(--orange);
+  font-size:14.5px;color:#e0cfc6;line-height:1.95;
+}
+.doc-body .warn b{color:#ff8a5c}
+
+.doc-body .chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px;
+}
+.doc-body .chips span{
+  padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.5px;
+  color:#e5cd9a;background:rgba(120,53,15,.24);
+  border:1px solid rgba(146,64,14,.45);
+  transition:.2s;
+}
+.doc-body .chips span:hover{
+  color:#fde68a;background:rgba(120,53,15,.45);border-color:rgba(255,215,0,.45);
+}
+
+.doc-body table{
+  width:100%;border-collapse:collapse;margin:18px 0 22px;
+  font-size:14px;border:1px solid rgba(146,64,14,.3);border-radius:8px;overflow:hidden;
+}
+.doc-body th{
+  padding:11px 14px;text-align:left;font-weight:700;color:#fbbf24;
+  background:rgba(120,53,15,.3);border-bottom:1px solid rgba(146,64,14,.35);
+  letter-spacing:1px;white-space:nowrap;
+}
+.doc-body td{
+  padding:11px 14px;color:#c0bab0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.doc-body tr:last-child td{border-bottom:none}
+.doc-body tr:hover td{background:rgba(255,215,0,.03)}
+
+/* 待导入提示 */
+.notice{
+  margin:0 0 34px;padding:20px 22px;border-radius:10px;
+  background:rgba(139,0,0,.16);
+  border:1px solid rgba(255,69,0,.28);
+  border-left:3px solid var(--orange);
+}
+.notice b{display:block;margin-bottom:8px;color:#ff9a6c;font-size:15px;letter-spacing:1px}
+.notice p{margin:0;font-size:14px;color:#cbbfb4;line-height:1.95}
+
+/* 底部操作 */
+.doc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 46px;border-top:1px solid rgba(146,64,14,.28);
+  background:rgba(0,0,0,.25);
+}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:9px;
+  font-size:14px;color:#f0d79a;letter-spacing:1px;
+  border:1px solid rgba(146,64,14,.55);background:rgba(120,53,15,.18);
+  transition:.22s;
+}
+.back:hover{background:rgba(120,53,15,.35);color:#fde68a;transform:translateX(-2px)}
+.back svg{width:15px;height:15px}
+.doc-foot .hint{font-size:12.5px;color:#6d6355;letter-spacing:1px}
+
+/* 页脚 */
+.site-foot{
+  padding:30px 20px 36px;text-align:center;
+  border-top:1px solid rgba(146,64,14,.2);
+  background:#070605;
+}
+.site-foot p{font-size:12.5px;color:#6b6155;line-height:2;letter-spacing:.6px}
+.site-foot .note{margin-top:10px;font-size:11.5px;color:#4d453c}
+
+/* 响应式 */
+@media (max-width:900px){
+  .nav a{padding:8px 13px;font-size:14px;letter-spacing:0}
+  .nav a svg{display:none}
+}
+@media (max-width:680px){
+  .header-in{padding:0 14px;gap:10px}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:8px}
+  .brand-txt h1{font-size:16px;letter-spacing:1px}
+  .brand-txt p{font-size:10px}
+  .nav{gap:2px}
+  .nav a{padding:7px 10px;font-size:13.5px}
+  .page{padding:88px 14px 50px}
+  .doc-head{padding:28px 22px 22px}
+  .doc-head::after{left:22px;right:22px}
+  .doc-body{padding:26px 22px 34px}
+  .doc-foot{padding:18px 22px}
+  .doc-body h2{font-size:18.5px;margin-top:32px}
+  .doc-body p,.doc-body li{font-size:14.8px}
+  .doc-body table{font-size:13px}
+  .doc-body th,.doc-body td{padding:9px 10px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 512 512" fill="currentColor"><path d="M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3z"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>天下复古</h1>
+        <p>176~180 轻复古</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        首页
+      </a>
+      <a href="guide.html" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>
+        攻略
+      </a>
+      <a href="updates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        更新
+      </a>
+      <a href="service.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M19.5 20a3.5 3.5 0 0 1-3.5 3.5h-2"/></svg>
+        客服
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="shell">
+
+    <div class="crumb">
+      <a href="index.html">首页</a><i>/</i><span>攻略</span>
+    </div>
+
+    <article class="doc">
+      <div class="doc-head">
+        <div class="kicker">新 手 指 南</div>
+        <h1>天下复古 · 新手攻略</h1>
+        <div class="doc-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            更新于 2026-11-28
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            阅读约 4 分钟
+          </span>
+        </div>
+      </div>
+
+      <div class="doc-body" id="docBody">
+        <h2>本服承诺</h2>
+        <ol>
+          <li>所有装备、材料、货币等都能通过打怪获取。</li>
+          <li>无任何强制消费，白嫖多花时间，一样可以通关。</li>
+          <li>进群领取礼包码，直接送<b>自动挂机、自动回收、自动捡物</b>。</li>
+          <li>只有金币和元宝 2 种货币，无其他花里胡哨的坑钱货币。</li>
+        </ol>
+
+        <h2>新手入门</h2>
+        <p>本服为<b>176~180 轻复古版本</b>，赤月上 3 套装备，有开天斩、流星火雨、飓风破等新技能。<b>上线基础技能全送。</b></p>
+        <p>在新手地图一怪一级可以砍到 30 级。30 级后传送到土城，领取礼包码和等级奖励，穿上送的新手装备，领取血石，直接去传送员下经典地图。</p>
+        <div class="tip"><b>刷蛋要点：</b>所有经典地图<b>每层</b>都刷新银蛋，银蛋必爆元宝，并有几率直接爆金条；<b>底层</b>刷新金蛋，金蛋必大爆元宝，且有极高几率直接爆金条。</div>
+        <p>底层除了官方经典 BOSS 外，还有<b>超级 BOSS</b>，打到就是赚到。本服所有 BOSS 都是定点定时刷新，打开小地图可直接看到刷新地点及时间，玩家必抢。</p>
+        <p>同时顶层还有<b>隐藏地图</b>，具体进入方式请到游戏中体验。</p>
+
+        <h2>本服特色</h2>
+        <h3>血石系统</h3>
+        <p>本服血石系统专为激情考虑。免费领取，达到等级免费升级，且死亡不掉落，等于免费吃药，只为激情。</p>
+        <h3>全图可挂机</h3>
+        <p>本服所有险恶地图都能直接挂机，不设任何限制。本服可双开，大号打装备，小号打材料。</p>
+        <h3>独创活动</h3>
+        <p>独创下列激情活动，能打能搬，不惜代价，只为激情：</p>
+        <div class="chips">
+          <span>押镖</span><span>火云邪神</span><span>行侠仗义</span><span>封侯拜相</span>
+          <span>百折不挠</span><span>六灵玄戒</span><span>神秘逃杀</span><span>普天同庆</span>
+          <span>驯马草原</span><span>天降鸿运</span><span>沙城荣耀</span><span>火龙神殿</span>
+        </div>
+
+        <h2>职业选择</h2>
+        <h3>战士</h3>
+        <p>玩战士很简单：<b>1、在线时间长；2、PK 技术好；3、有小团队帮忙发育。</b>这三点起码要占一项，不然别玩战士，起步会很难受。当然，氪金大佬除外。</p>
+        <h3>法师</h3>
+        <p>玩法师就别想着单挑，法师玩的就是<b>团战和发育碾压</b>。法师发育不能超过战士和道士一大截的就算失败。本服有几个图非常适合法师群怪发育，请自行摸索。</p>
+        <h3>道士</h3>
+        <p>道士万金油，本服<b>只有道士有毒</b>，所以道士打 BOSS 是轻松加愉快。手法道士包打天下，顶法师溜战士，非常强大。</p>
+        <h3>强度对比</h3>
+        <table>
+          <thead>
+            <tr><th>场景</th><th>强度排序</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>单挑</td><td>战士 <b>≥</b> 道士 <b>＞</b> 法师</td></tr>
+            <tr><td>群架</td><td>法师 <b>＞</b> 战士 <b>＞</b> 道士</td></tr>
+            <tr><td>打怪（刷资源）</td><td>法师 <b>＞</b> 战士 <b>≥</b> 道士</td></tr>
+            <tr><td>打怪（打 BOSS）</td><td>道士 <b>≥</b> 战士 <b>＞</b> 法师</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-foot">
+        <a href="index.html" class="back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+          返回首页
+        </a>
+        <span class="hint">内容仅供参考 · 以游戏内实际为准</span>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>抵制不良游戏　拒绝盗版游戏　注意自我保护　谨防受骗上当</p>
+  <p>适度游戏益脑　沉迷游戏伤身　合理安排时间　享受健康生活</p>
+  <p class="note">演示页面 · 正文为占位内容</p>
+</footer>
+
+<div class="toast" id="toast" style="position:fixed;left:50%;bottom:46px;transform:translate(-50%,16px);padding:11px 22px;border-radius:10px;z-index:99;background:rgba(20,14,8,.96);border:1px solid rgba(146,64,14,.55);color:#fbbf24;font-size:13.5px;letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.5)"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.opacity = 1;
+    toastEl.style.transform = 'translate(-50%,0)';
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      toastEl.style.opacity = 0;
+      toastEl.style.transform = 'translate(-50%,16px)';
+    }, 1900);
+  }
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      toast('「' + el.dataset.page + '」页面待接入');
+    });
+  });
+})();
+</script>
+</body>
+</html>
