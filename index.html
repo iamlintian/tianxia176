@@ -3,6 +3,12 @@
 <head data-page-node-id="EifkMPt2QRq0RGJX6BuG4E">
 <meta charset="UTF-8" data-page-node-id="rHmk6ZHaVbq0JsAreehJ2m">
 <meta name="viewport" content="width=device-width,initial-scale=1" data-page-node-id="PKqySO7i6Y9DSSnkBCeVB3">
+<meta name="theme-color" content="#0a0a0a" data-page-node-id="PKqySO7i6Y9DSSnkBCeVB3">
+<meta name="description" content="天下复古 176~180 轻复古，经典版本重现。新手攻略、版本更新与客服联系方式。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天下复古 · 176~180 轻复古">
+<meta property="og:description" content="天下复古 176~180 轻复古，经典版本重现。新手攻略、版本更新与客服联系方式。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5l9 4v8c0 6-4 9-9 10-5-1-9-4-9-10V9z' fill='%23d97706'/%3E%3C/svg%3E">
 <title>天下复古 · 176~180 轻复古</title>
 <style>
 :root{
@@ -67,7 +73,7 @@ button{font-family:inherit}
 
 /* ================= 首屏 ================= */
 .hero{
-  position:relative;min-height:100vh;height:100svh;
+  position:relative;min-height:100vh;min-height:100svh;
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;padding:84px 20px 40px;
 }
@@ -91,7 +97,7 @@ button{font-family:inherit}
 }
 @keyframes rise{
   0%{transform:translate3d(0,0,0);opacity:0}
-  12%{opacity:.85}
+  12%{opacity:var(--peak,.85)}
   100%{transform:translate3d(28px,-92vh,0);opacity:0}
 }
 
@@ -207,6 +213,18 @@ button{font-family:inherit}
   .btn-txt b{font-size:14.5px;letter-spacing:1px}
   .btn-txt i{display:none}
   .demo-note{font-size:10.5px}
+}
+@media (max-width:380px){
+  .brand-txt h1{font-size:15px}
+  .brand-txt p{display:none}
+  .nav a{padding:7px 8px;font-size:12.5px}
+  .actions{gap:8px}
+  .btn{padding:11px 8px;gap:6px}
+  .btn-txt b{font-size:13.5px;letter-spacing:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ember{display:none}
+  .btn:hover{transform:none}
 }
 </style>
 </head>
@@ -358,7 +376,7 @@ button{font-family:inherit}
     d.style.left = (Math.random() * 100) + '%';
     d.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
     d.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
-    d.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+    d.style.setProperty('--peak', (0.3 + Math.random() * 0.6).toFixed(2));
     d.style.width = d.style.height = (1.5 + Math.random() * 2).toFixed(1) + 'px';
     embers.appendChild(d);
   }
@@ -371,15 +389,6 @@ button{font-family:inherit}
     clearTimeout(timer);
     timer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
   }
-
-  document.querySelectorAll('[data-page]').forEach(function(el){
-    el.addEventListener('click', function(e){
-      e.preventDefault();
-      var p = el.dataset.page;
-      if (p === '首页') return;
-      toast('「' + p + '」页面待接入');
-    });
-  });
 
   document.getElementById('dlBtn').addEventListener('click', function(e){
     e.preventDefault();

@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="天下复古客服中心：QQ、微信客服与官方玩家群，礼包码与开区通知。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5l9 4v8c0 6-4 9-9 10-5-1-9-4-9-10V9z' fill='%23d97706'/%3E%3C/svg%3E">
 <title>客服中心 · 天下复古</title>
 <style>
 :root{
@@ -251,6 +254,15 @@ a{text-decoration:none;color:inherit}
   .qr-tips li{text-align:left}
   .doc-foot{justify-content:center}
 }
+@media (max-width:380px){
+  .brand-txt h1{font-size:15px}
+  .brand-txt p{display:none}
+  .nav a{padding:7px 8px;font-size:12.5px}
+  .page{padding:82px 12px 40px}
+  .c-val{font-size:18px}
+  .qr-card{padding:18px 14px}
+  .qr-box{width:164px;height:164px;flex:0 0 164px}
+}
 </style>
 </head>
 <body>
@@ -310,7 +322,7 @@ a{text-decoration:none;color:inherit}
           <div class="c-label">QQ 客服 <span>推荐</span></div>
           <div class="c-val">
             <span id="qqVal">3836984739</span>
-            <button class="copy" data-copy="3836984739" title="复制 QQ 号">
+            <button type="button" class="copy" data-copy="3836984739" title="复制 QQ 号">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             </button>
           </div>
@@ -326,7 +338,7 @@ a{text-decoration:none;color:inherit}
           <div class="c-label">微信客服</div>
           <div class="c-val">
             <span id="wxVal">eitan27</span>
-            <button class="copy" data-copy="eitan27" title="复制微信号">
+            <button type="button" class="copy" data-copy="eitan27" title="复制微信号">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             </button>
           </div>
@@ -344,7 +356,7 @@ a{text-decoration:none;color:inherit}
         <h2>天下复古176~180①群</h2>
         <div class="gno">
           群号 <b>982891215</b>
-          <button class="copy" data-copy="982891215" title="复制群号">
+          <button type="button" class="copy" data-copy="982891215" title="复制群号">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
           </button>
         </div>
@@ -398,21 +410,30 @@ a{text-decoration:none;color:inherit}
     ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch(e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
     document.body.removeChild(ta);
+    return ok;
   }
 
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var text = btn.dataset.copy;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
-      } else {
-        fallbackCopy(text);
+      function done(){
+        btn.classList.add('done');
+        setTimeout(function(){ btn.classList.remove('done'); }, 1200);
+        toast('已复制：' + text);
       }
-      btn.classList.add('done');
-      setTimeout(function(){ btn.classList.remove('done'); }, 1200);
-      toast('已复制：' + text);
+      function fail(){
+        toast('复制失败，请长按号码手动选择');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function(){
+          fallbackCopy(text) ? done() : fail();
+        });
+      } else {
+        fallbackCopy(text) ? done() : fail();
+      }
     });
   });
 })();
