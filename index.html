@@ -343,7 +343,7 @@ button{font-family:inherit}
     <p class="sub" data-page-node-id="8MiBJQSKKXbkxvCuv1bLYL">经典版本重现 · 兄弟再聚</p>
 
     <div class="actions" data-page-node-id="3RjzZLgtHdhD36KTi7ebJw">
-      <a href="#" class="btn btn-primary" id="dlBtn" data-page-node-id="F9NbJ3ZizHNauiRqvbfpJp">
+      <a href="download.html" class="btn btn-primary" id="dlBtn" data-page-node-id="F9NbJ3ZizHNauiRqvbfpJp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="1qDoA8y9UIxKKr2QI016nf"><path d="M12 3v12" data-page-node-id="1PdXVvXBAqUKT00udccDD1"/><path d="M7 11l5 5 5-5" data-page-node-id="IhP2LBJi4vIFrtH9sJL8sa"/><path d="M4 20h16" data-page-node-id="tRKD1BESH2CK2aMfKcsUDl"/></svg>
         <span class="btn-txt" data-page-node-id="mB008oYj7LHAglWHfPE7S1"><b data-page-node-id="HQ198Iy5CrdEgAGiNEwkaQ">立即下载</b></span>
       </a>
@@ -362,7 +362,7 @@ button{font-family:inherit}
     </div>
   </div>
 
-  <p class="demo-note" data-page-node-id="WCx3UgjL4qhTx7CCPAPL1f">演示页面 · 下载入口未接入任何文件</p>
+  <p class="demo-note" data-page-node-id="WCx3UgjL4qhTx7CCPAPL1f">点击“立即下载”进入下载中心</p>
 </section>
 
 <div class="toast" id="toast" data-page-node-id="rK8H93Jy0onyK8dZqZmSRS"></div>
@@ -390,9 +390,8 @@ button{font-family:inherit}
     timer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
   }
 
-  document.getElementById('dlBtn').addEventListener('click', function(e){
-    e.preventDefault();
-    toast('下载入口为占位，未接入任何客户端文件');
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    toast('正在打开下载中心');
   });
 })();
 </script>
